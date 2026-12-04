@@ -87,6 +87,7 @@
   "codigo_campana": "60198652",
   "reservada": true,
   "molde_meta": "dos_botones",
+  "bloques": {"pregunta": false},
   "titulo_botones": "Solicitá la ficha completa por WhatsApp",
   "leyenda_botones": "Venta únicamente al contado"
 }

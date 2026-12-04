@@ -214,47 +214,7 @@ document.addEventListener('keydown',function(e){if(galeria.classList.contains('h
 </style>
 
 <style>:root{color-scheme:light only}</style>
-<style>
-#preg{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9999;display:none;background:#fff!important;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:20px;max-width:520px;width:calc(100% - 24px);text-align:center;font-family:inherit;box-sizing:border-box}
-#preg .t{color:#111827!important;font-size:22px;font-weight:600;margin-bottom:14px}
-#preg .b{display:flex;gap:8px}
-#preg .p{flex:1;padding:18px 8px;border-radius:8px;border:1px solid #d1d5db;background:#f3f4f6!important;color:#111827!important;font-size:19px;line-height:1.2;cursor:pointer}
-#preg .p small{display:block;font-size:11px;color:#6b7280!important;margin-top:3px}
-#preg .x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:22px;line-height:1;color:#4b5563!important;cursor:pointer}
-#preg .m{color:#111827!important;font-size:15px;padding:8px 18px 4px;line-height:1.4}
-@media(max-width:767px){#preg{left:0;right:0;bottom:0;transform:none;max-width:none;width:100%;border-radius:16px 16px 0 0;border-width:1px 0 0;min-height:45vh;max-height:45vh;padding:22px 14px}#preg #pc{display:flex;flex-direction:column;justify-content:center;min-height:calc(45vh - 44px)}#preg .t{font-size:20px;margin-bottom:14px}#preg .p{font-size:19px;padding:22px 6px}#preg .p small{font-size:13px;margin-top:6px}#preg .m{font-size:18px}#preg .x{font-size:28px;top:10px;right:14px}}</style>
-<div id="preg"><div id="pc"></div></div>
-<script>
-var _pregT=0;
-function _mezclar(x){if(Math.random()<.5)x.reverse();return x}
-document.getElementById('pc').innerHTML='<div class="t">Sin compromiso:<br>¿ya visitaste propiedades?</div><div class="b">'+_mezclar(['<button class="p" onclick="visito(\'si\')">Sí, ya visité<small>seguir viendo</small></button>','<button class="p" onclick="visito(\'no\')">Todavía no, viendo<small>seguir viendo</small></button>']).join('')+'</div>';
-// Avisa a Meta quien entra al publico de exclusion
-function excluir(motivo){if(A_META){var idEx='excluido.'+Date.now()+'.'+Math.random().toString(36).slice(2,10),datosEx={motivo:motivo,propiedad:PROPIEDAD,campana:CODIGO_CAMPANA};fbq('trackCustom','PublicoExcluido',datosEx,{eventID:idEx});copiaServidor('PublicoExcluido',idEx,datosEx)}}
-function visito(v){localStorage.setItem('yaVisito',v);var c=document.getElementById('pc');
-if(v==='si'){gtag('event','ya_visito',{propiedad:PROPIEDAD,fue_a_meta:'no',segundos:Math.round(performance.now()/1000)});
-if(CONTACTAR==='nuevo'){cerrarPreg();return}
-c.innerHTML='<div class="b" style="flex-direction:column">'+_mezclar(['<button class="p" disabled style="padding:12px 6px" title="Pagarías sin crédito" onclick="resp(\'directa\')">Compra directa</button>','<button class="p" disabled style="padding:12px 6px" title="Pagarías con un crédito del banco" onclick="resp(\'financiacion\')">Con crédito hipotecario</button>']).join('')+'</div><div style="height:28px"></div><div style="color:#15803d!important;font-size:15px;font-weight:700;margin-bottom:6px">Última pregunta</div><div class="t">Sin compromiso:<br>¿cómo comprarías?</div>';
-_pregT=Date.now();setTimeout(function(){c.querySelectorAll('button').forEach(function(x){x.disabled=false})},1000);}
-if(v==='no'){excluir('todaviaNoViendo');gtag('event','todavia_no_viendo',{propiedad:PROPIEDAD,fue_a_meta:A_META?'si':'no',segundos:Math.round(performance.now()/1000)});
-c.innerHTML='<button class="x" onclick="cerrarPreg()" aria-label="Cerrar">×</button><div class="m">Compra directa a la desarrolladora, con <b style="color:#000">posesión inmediata</b>.<br>Por el momento <b style="color:#000">no es apto crédito</b>: la escrituración del edificio está en trámite, como es habitual en obras recién entregadas.</div>';}}
-function resp(r){var c=document.getElementById('pc');
-if(Date.now()-_pregT<1200){localStorage.setItem('formaDeCompra','rapido');gtag('event','respuesta_rapida',{propiedad:PROPIEDAD,fue_a_meta:'no',forma:r});cerrarPreg();return}
-localStorage.setItem('formaDeCompra',r);
-if(r==='directa'){cerrarPreg();}
-if(r==='financiacion'){excluir('creditoHipotecario');gtag('event','pidio_financiacion',{propiedad:PROPIEDAD,fue_a_meta:A_META?'si':'no',segundos:Math.round(performance.now()/1000)});
-c.innerHTML='<button class="x" onclick="cerrarPreg()" aria-label="Cerrar">×</button><div class="m">Compra directa a la desarrolladora, con <b style="color:#000">posesión inmediata</b>.<br>Por el momento <b style="color:#000">no es apto crédito</b>: la escrituración del edificio está en trámite, como es habitual en obras recién entregadas.</div>';}}
-function cerrarPreg(){document.getElementById('preg').style.display='none'}
-// Ensayo nuevo: al tocar Contactar. Compra directa manda la senal y abre WhatsApp; credito muestra su cartel con WhatsApp chico, sin senal.
-function comoComprarias(wa){var c=document.getElementById('pc');window._waContactar=wa;
-c.innerHTML='<button class="x" onclick="cerrarPreg()" aria-label="Cerrar">×</button><div class="t">Sin compromiso:<br>¿cómo comprarías?</div><div class="b" style="flex-direction:column">'+_mezclar(['<button class="p" style="padding:12px 6px" onclick="contactar(\'directa\')">Compra directa</button>','<button class="p" style="padding:12px 6px" onclick="contactar(\'financiacion\')">Con crédito hipotecario</button>']).join('')+'</div>';
-document.getElementById('preg').style.display='block'}
-function contactar(r){var c=document.getElementById('pc'),wa=window._waContactar;
-localStorage.setItem('formaDeCompra',r);
-if(r==='directa'){lead('whatsapp');cerrarPreg();window.open(wa,'_blank');return}
-excluir('creditoHipotecario');gtag('event','pidio_financiacion',{propiedad:PROPIEDAD,fue_a_meta:A_META?'si':'no',segundos:Math.round(performance.now()/1000)});
-c.innerHTML='<button class="x" onclick="cerrarPreg()" aria-label="Cerrar">×</button><div class="m">Compra directa a la desarrolladora, con <b style="color:#000">posesión inmediata</b>.<br>Por el momento <b style="color:#000">no es apto crédito</b>: la escrituración del edificio está en trámite, como es habitual en obras recién entregadas.</div><a href="'+wa+'" target="_blank" onclick="gtag(\'event\',\'whatsapp_con_credito\',{propiedad:PROPIEDAD,fue_a_meta:\'no\'})" style="display:block;text-align:center;margin:12px auto 0;max-width:260px;padding:8px;border-radius:999px;border:1px solid #25D366;color:#1da851!important;font-size:14px;font-weight:600">Escribir igual por WhatsApp</a>'}
-setTimeout(function(){if(!window._waContactar&&!localStorage.getItem('yaVisito'))document.getElementById('preg').style.display='block'},15000);
-</script>
+
 <style>@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}.latir a{animation:latido .5s ease-in-out 3}.dosb a,.dosb a *{color:#fff!important}</style>
 <script>
 // Dos botones en orden al azar.
