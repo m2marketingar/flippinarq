@@ -13,7 +13,7 @@ User-agent: *
 Disallow: /metricas/
 
 # --------------------------------------------------------------------------------------------
-# LOS RASTREADORES DE INTELIGENCIA ARTIFICIAL. Lo pidio Pablo el 19/09/2026: que el tablero no
+# LOS RASTREADORES DE INTELIGENCIA ARTIFICIAL. Pedido del usuario: que el tablero no
 # aparezca tampoco en las respuestas de una IA ni termine adentro de un modelo. Se los nombra uno
 # por uno porque el comodin de arriba no siempre les alcanza: varios solo obedecen a su propio
 # nombre. Se les cierra la carpeta del tablero, y nada mas: las landings de las
